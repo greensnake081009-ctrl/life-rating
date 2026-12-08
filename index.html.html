@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Оцінка періоду життя</title>
+<title>Кільця дуба — журнал самооцінки</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Ruslan+Display&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef0d8;--card:#f9f9e8;--tx:#14210f;--mu:#566648;--bd:#c2cea2;--ac:#2f6b3a;--gold:#8f7410;--dn:#b0222a;--up:#2f7a4f;
@@ -73,30 +73,34 @@ input[type=range]{width:100%;margin:4px 0 8px}
 </head>
 <body>
 <main>
-<header class="hd"><div class="seal" aria-hidden="true"><svg viewBox='0 0 24 24' width='34' height='34'><path d='M12 22.5V19.5C11 18.8 9.6 18.6 8.6 17.6C6.8 18 5.2 17 5.6 15.4C4.2 14.8 3.8 13.3 4.8 12.3C3.8 11.3 4.2 9.8 5.6 9.4C5.4 8 6.8 7 8.4 7.4C8.8 5.6 10.4 4.4 12 2.5C13.6 4.4 15.2 5.6 15.6 7.4C17.2 7 18.6 8 18.4 9.4C19.8 9.8 20.2 11.3 19.2 12.3C20.2 13.3 19.8 14.8 18.4 15.4C18.8 17 17.2 18 15.4 17.6C14.4 18.6 13 18.8 12 19.5Z' fill='#e3c24a'/><path d='M12 22.5V7' stroke='#2f6b3a' stroke-width='.9'/></svg></div><div><h1>Оцінка періоду життя</h1>
-<p class="sub">Козацький літопис: оціни період, познач, де вигострити шаблю, а згодом перевір зміни.</p></div></header>
+<header class="hd"><div class="seal" aria-hidden="true"><svg viewBox='0 0 24 24' width='34' height='34'><path d='M12 22.5V19.5C11 18.8 9.6 18.6 8.6 17.6C6.8 18 5.2 17 5.6 15.4C4.2 14.8 3.8 13.3 4.8 12.3C3.8 11.3 4.2 9.8 5.6 9.4C5.4 8 6.8 7 8.4 7.4C8.8 5.6 10.4 4.4 12 2.5C13.6 4.4 15.2 5.6 15.6 7.4C17.2 7 18.6 8 18.4 9.4C19.8 9.8 20.2 11.3 19.2 12.3C20.2 13.3 19.8 14.8 18.4 15.4C18.8 17 17.2 18 15.4 17.6C14.4 18.6 13 18.8 12 19.5Z' fill='#e3c24a'/><path d='M12 22.5V7' stroke='#2f6b3a' stroke-width='.9'/></svg></div><div><h1>Кільця дуба</h1>
+<p class="sub">Чесний рахунок періодів життя: без прикрас і без вироків. Кожен запис — одне кільце на стовбурі.</p></div></header>
 <div class="stitch"></div>
 <div class="sync" id="sync">Синхронізація…</div>
 <div class="tabs">
-<button class="tab on" id="t1">Нова оцінка</button>
+<button class="tab on" id="t1">Новий запис</button>
 <button class="tab" id="t2">Літопис (<span id="cnt">0</span>)</button>
 </div>
 <div id="v1">
 <div class="card">
 <div class="row">
-<div style="flex:2"><label>Назва періоду</label><input type="text" id="name" placeholder="напр. Осінь 2026"></div>
-<div><label>Від</label><input type="date" id="from"></div>
-<div><label>До</label><input type="date" id="to"></div>
+<div style="flex:2"><label>Як назвеш цей період?</label><input type="text" id="name" placeholder="напр. Осінь без вихідних"></div>
+<div><label>З</label><input type="date" id="from"></div>
+<div><label>По</label><input type="date" id="to"></div>
 </div>
 </div>
 <div class="card chart" id="chart"></div>
-<div class="btns" style="margin:0 0 12px"><button class="btn g sm" id="mgrBtn">⚙ Мої сфери: додати, змінити, видалити</button></div>
+<div class="btns" style="margin:0 0 12px"><button class="btn g sm" id="mgrBtn">⚙ Сфери: додай своє, прибери зайве</button></div>
 <div class="card" id="mgr" hidden></div>
 <div id="areas"></div>
-<div class="btns"><button class="btn" id="save">Зберегти</button><button class="btn g" id="reset">Очистити</button><span class="msg" id="msg"></span></div>
+<div class="btns"><button class="btn" id="save">Записати в літопис</button><button class="btn g" id="reset">Почати з чистого</button><span class="msg" id="msg"></span></div>
 </div>
 <div id="v2" hidden></div>
-<div class="vow">Присутній, отже вірний.</div>
+<div class="vow" id="vow"></div>
+<script>
+(function(){var Q=[['Козацькому роду нема переводу.','українське прислів’я'],['Світ ловив мене, та не спіймав.','Григорій Сковорода'],['Не те, що часу мало, а те, що ми багато його гаємо.','Сенека'],['Те, що стоїть на шляху, стає шляхом.','Марк Аврелій'],['Сьогодні — перемога над собою вчорашнім.','приписують Міямото Мусасі']];
+var q=Q[Math.floor(Date.now()/864e5)%Q.length];document.getElementById('vow').innerHTML='«'+q[0]+'»<br><small>'+q[1]+'</small>'})();
+</script>
 <div class="stitch" style="margin:0"></div>
 </main>
 <script>
@@ -144,16 +148,16 @@ function drawAreas(){
 var h='';areas.forEach(function(a,i){var v=draft.scores[a.n];if(v==null){v=5;draft.scores[a.n]=5}
 h+='<div class="card ar" style="--c:'+a.c+'"><div class="area-h"><b><span class="dot"></span>'+esc(a.n)+'</b><span class="val" id="av'+i+'" style="color:'+sc(v)+'">'+v+'</span></div>'+
 '<input type="range" min="1" max="10" step="1" value="'+v+'" data-i="'+i+'" class="rg" style="accent-color:'+a.c+'" aria-label="'+esc(a.n)+'">'+
-'<textarea rows="2" data-i="'+i+'" class="nt" placeholder="Що хочу покращити?">'+esc(draft.notes[a.n]||'')+'</textarea></div>'});
+'<textarea rows="2" data-i="'+i+'" class="nt" placeholder="Що тут не дотягує? Один крок, який можна зробити.">'+esc(draft.notes[a.n]||'')+'</textarea></div>'});
 $('areas').innerHTML=h;
 Array.prototype.forEach.call(document.querySelectorAll('.rg'),function(el){el.oninput=function(){var i=+el.dataset.i;draft.scores[areas[i].n]=+el.value;$('av'+i).textContent=el.value;$('av'+i).style.color=sc(+el.value);drawChart()}});
 Array.prototype.forEach.call(document.querySelectorAll('.nt'),function(el){el.oninput=function(){draft.notes[areas[+el.dataset.i].n]=el.value}});
 drawChart()}
 function drawMgr(){
 $('mgr').hidden=!mgrOpen;if(!mgrOpen)return;
-var h='<p class="hint">Колір, назва (застосується після виходу з поля), видалення. Перейменування оновлює й історію.</p>';
+var h='<p class="hint">Колір, назва, хрестик. Нова назва діє й на старі записи (застосується, коли вийдеш з поля).</p>';
 areas.forEach(function(a,i){h+='<div class="mrow"><input type="color" value="'+a.c+'" data-c="'+i+'"><input type="text" value="'+esc(a.n)+'" data-r="'+i+'"><button class="x" data-x="'+i+'" aria-label="Видалити">×</button></div>'});
-h+='<div class="mrow" style="margin-top:12px"><input type="color" id="nc" value="'+PAL[areas.length%PAL.length]+'"><input type="text" id="nn" placeholder="Нова сфера, напр. Поезія"><button class="btn sm" id="na" style="flex:none">Додати</button></div>';
+h+='<div class="mrow" style="margin-top:12px"><input type="color" id="nc" value="'+PAL[areas.length%PAL.length]+'"><input type="text" id="nn" placeholder="Нова сфера, напр. Тиша"><button class="btn sm" id="na" style="flex:none">Додати</button></div>';
 $('mgr').innerHTML=h;
 Array.prototype.forEach.call($('mgr').querySelectorAll('[data-c]'),function(el){el.oninput=function(){areas[+el.dataset.c].c=el.value;store(AKEY,areas);drawAreas()};el.onchange=persistAreas});
 Array.prototype.forEach.call($('mgr').querySelectorAll('[data-r]'),function(el){el.onchange=function(){rename(+el.dataset.r,el.value.trim())}});
@@ -170,25 +174,25 @@ function revKeys(e){var k=Object.keys(e.scores).filter(function(x){return e.note
 function drawHist(){
 $('cnt').textContent=entries.length;
 var list=sorted(),h='';
-if(!list.length){$('v2').innerHTML='<div class="empty">Ще немає збережених періодів.</div>';return}
+if(!list.length){$('v2').innerHTML='<div class="empty">Літопис порожній. Перше кільце ще чекає.</div>';return}
 list.forEach(function(e,idx){
 var prev=list[idx+1],keys=Object.keys(e.scores),a=avg(e.scores,keys),dl='';
 if(prev){var d=a-avg(prev.scores,Object.keys(prev.scores));dl=' <span class="'+(d>=0?'up':'dn')+'" style="font-size:14px;font-weight:600">'+(d>=0?'+':'')+d.toFixed(1)+' до «'+esc(prev.name||'попереднього')+'»</span>'}
-h+='<div class="card hist"><h3>'+esc(e.name||'Без назви')+'</h3><div class="meta">'+(e.from||e.to?fd(e.from)+' – '+fd(e.to)+' · ':'')+'збережено '+fd(e.savedAt.slice(0,10))+'</div>'+
+h+='<div class="card hist"><h3>'+esc(e.name||'Без назви')+'</h3><div class="meta">'+(e.from||e.to?fd(e.from)+' – '+fd(e.to)+' · ':'')+'записано '+fd(e.savedAt.slice(0,10))+'</div>'+
 '<div class="avg" style="color:'+sc(Math.max(1,a))+'">'+a.toFixed(1)+'</div>'+dl+'<div class="chart">'+radar(e.scores,keys)+'</div>';
 keys.slice().sort(function(x,y){return e.scores[x]-e.scores[y]}).forEach(function(k){
 var df=prev&&prev.scores[k]!=null?e.scores[k]-prev.scores[k]:null;
 h+='<div class="line" style="--c:'+col(k)+'"><div class="n">'+esc(k)+(e.notes[k]?'<div class="note">'+esc(e.notes[k])+'</div>':'')+'</div><div class="s"><span style="color:'+sc(e.scores[k])+'">'+e.scores[k]+'/10</span>'+(df!==null?' <span class="'+(df>=0?'up':'dn')+'" style="font-size:12px">'+(df>=0?'+':'')+df+'</span>':'')+'</div></div>'});
 (e.reviews||[]).forEach(function(r){var rk=Object.keys(r.scores),ra=avg(r.scores,rk);
-h+='<div class="rh"><b>Оцінка змін · '+fd(r.date)+'</b> <span class="avg" style="font-size:20px;color:'+sc(Math.max(1,ra))+'">'+ra.toFixed(1)+'</span><div>';
+h+='<div class="rh"><b>Звірка · '+fd(r.date)+'</b> <span class="avg" style="font-size:20px;color:'+sc(Math.max(1,ra))+'">'+ra.toFixed(1)+'</span><div>';
 rk.forEach(function(k){h+='<span class="chip" style="background:'+sc(r.scores[k])+'">'+esc(k)+' '+r.scores[k]+'</span>'});
 h+='</div>';rk.forEach(function(k){if(r.comments&&r.comments[k])h+='<div class="note"><b style="color:'+col(k)+'">'+esc(k)+':</b> '+esc(r.comments[k])+'</div>'});h+='</div>'});
-if(rid===e.id){h+='<div class="rev"><h4>Оціни зміни</h4><p class="hint">1 = нічого не змінилось, 10 = величезний прогрес.</p>';
+if(rid===e.id){h+='<div class="rev"><h4>Звір плани з життям</h4><p class="hint">1 = нічого не зрушило, 10 = змінилось по-справжньому. Факти, не наміри.</p>';
 revKeys(e).forEach(function(k,i){var v=rdraft.scores[k];
 h+='<div style="margin-bottom:12px;border-left:4px solid '+col(k)+';padding-left:10px"><div class="area-h"><b><span class="dot" style="--c:'+col(k)+'"></span>'+esc(k)+'</b><span class="val" id="rv'+i+'" style="color:'+sc(v)+'">'+v+'</span></div>'+(e.notes[k]?'<div class="note">Було: '+esc(e.notes[k])+'</div>':'')+
-'<input type="range" min="1" max="10" value="'+v+'" data-rk="'+esc(k)+'" data-ri="'+i+'" class="rr" style="accent-color:'+col(k)+'"><textarea rows="2" data-rc="'+esc(k)+'" class="rc" placeholder="Що саме змінилось?">'+esc(rdraft.comments[k]||'')+'</textarea></div>'});
-h+='<div class="btns"><button class="btn s2 sm" data-rsave="'+e.id+'">Зберегти оцінку змін</button><button class="btn g sm" data-rcancel="1">Скасувати</button></div></div>'}
-h+='<div class="btns"><button class="btn s2 sm" data-rev="'+e.id+'">Оцінити зміни</button><button class="btn g sm" data-ed="'+e.id+'">Редагувати</button><button class="btn d sm" data-del="'+e.id+'">'+(pend===e.id?'Точно видалити?':'Видалити')+'</button></div></div>'});
+'<input type="range" min="1" max="10" value="'+v+'" data-rk="'+esc(k)+'" data-ri="'+i+'" class="rr" style="accent-color:'+col(k)+'"><textarea rows="2" data-rc="'+esc(k)+'" class="rc" placeholder="Що саме змінилось? Конкретно.">'+esc(rdraft.comments[k]||'')+'</textarea></div>'});
+h+='<div class="btns"><button class="btn s2 sm" data-rsave="'+e.id+'">Записати звірку</button><button class="btn g sm" data-rcancel="1">Скасувати</button></div></div>'}
+h+='<div class="btns"><button class="btn s2 sm" data-rev="'+e.id+'">Звірити з життям</button><button class="btn g sm" data-ed="'+e.id+'">Виправити</button><button class="btn d sm" data-del="'+e.id+'">'+(pend===e.id?'Точно стерти?':'Стерти')+'</button></div></div>'});
 $('v2').innerHTML=h;
 function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
 each('[data-ed]',function(b){b.onclick=function(){edit(b.dataset.ed)}});
@@ -206,12 +210,12 @@ $('mgrBtn').onclick=function(){mgrOpen=!mgrOpen;drawMgr()};
 $('name').oninput=function(){draft.name=this.value};$('from').onchange=function(){draft.from=this.value};$('to').onchange=function(){draft.to=this.value};
 $('reset').onclick=function(){draft=blank();drawForm()};
 $('save').onclick=function(){
-if(!draft.name.trim()){flash('Дай назву періоду');$('name').focus();return}
+if(!draft.name.trim()){flash('Без назви кільце не полічиш');$('name').focus();return}
 var e=JSON.parse(JSON.stringify(draft)),old=entries.filter(function(x){return x.id===e.id})[0];
 e.id=e.id||String(Date.now());e.savedAt=new Date().toISOString();if(old&&old.reviews)e.reviews=old.reviews;
 var i=entries.findIndex(function(x){return x.id===e.id});if(i>=0)entries[i]=e;else entries.push(e);
 var ok=store(KEY,entries);persistEntry(e);persistAreas();$('cnt').textContent=entries.length;
-flash(ok?'Збережено':'Не вдалося зберегти у браузері');
+flash(ok?'Записано':'Браузер не дав записати');
 draft=blank();drawForm();if(ok)tab(2)};
 $('cnt').textContent=entries.length;drawForm();
 (async function(){
